@@ -1,0 +1,41 @@
+1 — data cleaning
+Check for nulls and duplicates across all columns
+Validate bmi matches height_cm and weight_kg (flag discrepancies)
+Validate bmi_category matches bmi value using standard cutoffs
+Flag out-of-range vitals (oxygen_saturation > 100, body_temp_c < 35 or > 42, heart_rate < 30 or > 200)
+Confirm age is consistent with date_of_birth
+Standardise categorical columns (smoking_status, activity_level, gender) — consistent casing, no typos
+Add age_group column (18-30, 31-45, 46-60, 60+)
+Add hypertensive flag (systolic >= 130 or diastolic >= 80)
+Save cleaned dataset as patients_clean.csv
+2 — exploratory analysis
+Distribution plots for all continuous vitals and labs
+Demographic breakdown — age, gender, state, insurance_provider
+primary_condition frequency table and bar chart
+Correlation heatmap across all numeric columns
+Boxplots: BMI, BP, glucose, cholesterol grouped by primary_condition
+Lifestyle breakdown: smoking, activity, alcohol, sleep by age_group and gender
+Scatter: BMI vs fasting_glucose coloured by primary_condition
+Scatter: systolic_bp vs total_cholesterol coloured by smoking_status
+3 — risk analysis
+Cardiovascular risk profile: smokers vs non-smokers — BP, cholesterol, heart rate
+Metabolic risk profile: BMI + glucose + activity_level grouped analysis
+Sleep and alcohol vs vitals — does poor sleep correlate with elevated BP or glucose?
+Cross-tab: primary_condition vs current_medication (are prescriptions condition-aligned?)
+Condition profile table: mean vitals and labs per primary_condition
+4 — ml / modelling
+K-means clustering on lifestyle columns — elbow method to pick k, label each cluster
+Logistic regression: predict hypertensive flag from lifestyle + demographic features
+Decision tree for same target — plot the tree, check feature importance
+Confusion matrix and classification report for each model
+Feature importance bar chart — which variables best predict hypertension?
+5 — report output
+Excel workbook — one sheet per section, summary tables and charts embedded
+Save all charts as PNG files in a /charts folder
+Write a findings summary — 1 paragraph per section, plain language
+6 — streamlit dashboard
+Sidebar filters: condition, age_group, gender, smoking_status
+Overview page: patient count, avg age, gender split, top conditions
+Vitals page: interactive histograms for BP, glucose, cholesterol, BMI
+Risk page: lifestyle cluster breakdown, hypertension rate by group
+Deploy to Streamlit Community Cloud and add link to portfolio/README
