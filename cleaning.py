@@ -135,4 +135,5 @@ print(health_data['age_group'])
 health_data['hypertensive'] = (health_data['systolic_bp'] >= 130) | (health_data['diastolic_bp'] >= 80)
 print(health_data['hypertensive'])
 
+# Save cleaned dataset as patients_clean.csv
 health_data.to_csv('patients_clean.csv')
